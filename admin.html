@@ -1079,7 +1079,7 @@ function renderCheckout(){
    '<section class="co-sec"><h2><span class="co-n">1</span>'+esc(T("sec_contact"))+"</h2>"+coField("co-name","name",T("f_name"),"text","name")+''+coField("co-phone","phone",T("f_phone"),"tel","tel")+"</section>"+
    '<section class="co-sec"><h2><span class="co-n">2</span>'+esc(T("sec_delivery"))+"</h2>"+coField("co-area","area",T("f_area"),"text","address-level2")+coField("co-address","address",T("f_address"),"text","street-address")+coField("co-notes","notes",T("f_notes").replace(/\s*\(.*?\)\s*$/,""),"textarea","off",true)+"</section>"+
    '<section class="co-sec"><h2><span class="co-n">3</span>'+esc(T("sec_pay"))+'</h2><div class="pay-opt" role="radio" aria-checked="true"><span class="dot"></span><div><b>'+esc(T("perk2"))+"</b><span>"+esc(T("cod_d"))+"</span></div></div></section>"+
-   '<input class="hp" type="text" id="co-hpx" name="mc_hpx_7" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">'+
+   
    (S.coMsg?'<div class="co-alert" role="alert">'+esc(S.coMsg)+(S.coWa?'<button type="button" class="btn-wa" style="width:100%;margin-top:10px" data-a="wa-instead">'+ico("chat")+esc(T("wa_instead"))+"</button>":"")+"</div>":"")+
    ('<button class="btn-f place" type="submit" id="placebtn"'+(S.placing?' disabled aria-busy="true"':"")+">"+esc(S.placing?T("placing"):T("place")+(t.total&&!t.req?" · "+money(t.total):""))+"</button>")+
    '<p class="muted" style="font-size:13px;text-align:center">'+esc(waNum()?T("wa_next"):T("agree"))+"</p></form>"+coSummary()+"</div></div>";
@@ -1091,7 +1091,7 @@ function placeOrder(){
   if(!ordUrl()){goWa(waLink(orderText()));return;}
   var t=totals(),f=S.form,hp=($("co-hpx")||{}).value||"";
   var items=S.cart.map(function(l){var p=prodById(l.id);if(!p)return null;var c=colorsOf(p);return{id:p.id,name:p.name_en||p.name_ar,name_ar:p.name_ar||"",size:l.size||"",color:(l.ci>-1&&list(p.colors_en)[l.ci])||"",qty:l.qty,price:priced(p)?Number(p.price):null};}).filter(Boolean);
-  var payload={lang:S.lang,name:f.name.trim(),phone:enDigits(f.phone).trim(),email:String(f.email||"").trim(),area:f.area.trim(),address:f.address.trim(),notes:String(f.notes||"").trim(),items:items,subtotal:t.sub,delivery:t.tbc?null:t.del,total:t.total,currency:DATA.settings.currency||"$",payment:"cod",website:hp,page:location.href.split("#")[0]};
+  var payload={lang:S.lang,name:f.name.trim(),phone:enDigits(f.phone).trim(),email:String(f.email||"").trim(),area:f.area.trim(),address:f.address.trim(),notes:String(f.notes||"").trim(),items:items,subtotal:t.sub,delivery:t.tbc?null:t.del,total:t.total,currency:DATA.settings.currency||"$",payment:"cod",website:"",page:location.href.split("#")[0]};
   S.placing=true;S.pend={p:payload,sent:0};renderCheckout();
   var hard={missing_fields:1,bad_phone:1,empty_cart:1,bad_item:1,bad_email:1};
   var fail=function(){S.placing=false;S.coWa=!!waNum();lastSave();var ph=DATA.settings.phone||"";S.coMsg=T("co_fail")+(ph?" "+T("co_fail2",{p:ph}):"");renderCheckout();var a=document.querySelector(".co-alert");if(a)a.scrollIntoView({block:"center"});};
